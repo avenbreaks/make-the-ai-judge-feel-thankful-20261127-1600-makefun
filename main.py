@@ -30,6 +30,8 @@ def main() -> None:
     n = len(text)
     assert 1 <= n <= 1000, f"entry must be 1-1000 chars, got {n}"
     assert text.strip(), "entry must not be only whitespace"
+    # The gate reads the file as UTF-8: prove it encodes cleanly before writing.
+    text.encode("utf-8")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
